@@ -45,8 +45,16 @@ public sealed class tables {
         [ColumnNumeric(8, 0)]          public Column DocDate;
         [ColumnBoolean()]              public Column IsActive;
 
+       
         protected override void InitKeyInfo() {
-            base.PrimaryKey({Year, Id);
+            // Primary Key
+            base.PrimaryKey({Year, Id); 
+
+            //Unique Index
+            base.AddIndex(new[] { FieldX}, true); 
+
+            //Non-Unique + Descending Sorted Index
+            base.AddIndex(new[] { DocDate.DESC(), FieldX }); 
         }
     }
 
@@ -61,35 +69,6 @@ public sealed class tables {
             base.PrimaryKey({Year, Id, LineId);
         }
     }
-}
-```
-
-Tables can have many indexes as **`Unique`** or **`Non-Unique`**. Fields of the indexes can also be defined as **`ASC`** or **`DESC`**.
-
-```C#
-using Fono.Odb.Table;
-
-public sealed class tables {
-
-    public enum FieldTypes {
-        [FieldNumeric(4, 0, Description = "Year", MinValue = 1900, MaxValue = 2100)] _year,
-        [FieldNumeric(4, 0] _id
-    }
-
-    public class TableHeader : Base
-    {
-        [FieldRef(FieldTypes._year)] public Field Year;
-        [FieldRef(FieldTypes._id)]   public Field Id;
-        [FieldNumeric(8, 0)]         public Field DocDate;
-        [FieldNumeric(5, 0)]         public Field FieldX;
-
-        protected override void InitKeyInfo() {
-            base.PrimaryKey({Year, Id); // Primary Key
-            base.AddIndex(new[] { FieldX}, true); //Unique Index
-            base.AddIndex(new[] { DocDate.DESC(), FieldX }); //Non-Unique + Descending Sorted Index
-        }
-    }
-
 }
 ```
 
