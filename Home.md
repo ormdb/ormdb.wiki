@@ -10,6 +10,12 @@ Welcome to OrmDb documentation Wiki pages. Here you will find all information yo
 
 <br/>
 
+## Download
+
+OrmDB has no dependencies. You can [**DOWNLOAD**](https://github.com/ormdb/ormdb/releases) from releases, into your Bin folder and add it as Reference.
+
+<br/>
+
 ## What is it?
 OrmDB is a simple, fast and lightweight embedded .NET ORM tool which was inspired by the equivalent other tools.
 OrmDB works across .NET ADO providers as shown below.
@@ -38,12 +44,6 @@ var _sql = SQL.X.Select().From(_h, _h.Id=1234)
 * Multi database operation
 * Multi client application
 * .Net / Asp.Net / .Net Core / Asp.Net Core
-
-<br/>
-
-## Download
-
-OrmDB has no dependencies. You can [**DOWNLOAD**](https://github.com/ormdb/ormdb/releases) from releases, into your Bin folder and add it as Reference.
 
 <br/>
 
