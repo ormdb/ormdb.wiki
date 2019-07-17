@@ -20,13 +20,12 @@ OrmDB has no dependencies. You can [**DOWNLOAD**](https://github.com/ormdb/ormdb
 OrmDB is a simple, fast and lightweight embedded .NET ORM tool which was inspired by the equivalent other tools.
 OrmDB works across .NET ADO providers as shown below.
 
-|Db Provider   | Supported|
-|--------------|----------|
-|Ms SQL        | Yes      |
-|Postgre SQL   | Yes      |
-|MySQL         | Yes      |
-|MariaDB       | Yes      |
-|Oracle        | Yes      |
+|Type             | Driver                              |
+|-----------------|-------------------------------------|
+|Ms SQL           | System.Data.SqlClient               |
+|Postgre SQL      | Npgsql                              |
+|MySQL / MariaDB  | MySql.Data                          |
+|Oracle           | ODP.Net (Oracle ManagedDataAccess)  |
 
 <br/>
 
