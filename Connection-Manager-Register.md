@@ -21,12 +21,12 @@ namespace Connection {
 
 Providers can be used with **`Register`** as shown below.
 
-|ProviderType | Description                                 |
-|-------------|-------------------------------------------- |
-|MsSql        | is used for `MsSql` server(s).              |
-|PostgreSql   | is used for `PostgreSQL` server(s).         |
-|MsSql        | is used for `MySQL` or `MariaDB` server(s). |
-|Oracle       | is used for `Oracle` server(s).             |
+| Type        | Description                                 | Driver                              |
+|-------------|-------------------------------------------- |------------------------------------ |
+|MsSql        | is used for `MsSql` server(s).              | System.Data.SqlClient               |
+|PostgreSql   | is used for `PostgreSQL` server(s).         | Npgsq                               |
+|MySql        | is used for `MySQL` or `MariaDB` server(s). | MySql.Data                          |
+|Oracle       | is used for `Oracle` server(s).             | ODP.Net (Oracle ManagedDataAccess)  |
 
 <br/>
 
