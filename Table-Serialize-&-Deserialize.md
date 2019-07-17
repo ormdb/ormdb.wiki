@@ -14,8 +14,7 @@ All tables can be serialized and deserialized as shown below.
 You can also serialize and deserialize a table with its table-name. 
 ```C#
     // Initializing a table with its name
-    var _tb_name = "pcis_pbase_ejournal_importaccountingdocument";
-    var _table = _cn.DDL.GetTableInstance(_tb_name);
+    var _table = _cn.DDL.GetTableInstance(<_tb_name>);
 
     // Serializing the table
     var _data = Table.Base.Serialize(_table);
