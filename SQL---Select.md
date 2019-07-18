@@ -55,14 +55,9 @@ var _sql = SQL.X.Select().From(_h).LeftJoin(_l, _l.Year==_h.Year & _l.Id == _h.I
 ```
 <br/>
 
-Following section demonstrates using **JOIN** clause.
+Following section demonstrates using **SKIP** and **TOP** clause.
 ```C#
-var _sql = SQL.X.Select().From(_h);
-    _sql.LeftJoin(_l, (_l.Year == _h.Year) & (_l.Id == _h.Id) )
-    _sql.Where = _h.Year.In(new[] {2018, 2019}) &
-                 _h.Id.IsNotNull();
-    _sql.Skip(5).Top(10);
-    _sql.OrderBy(_h.Year);
+var _sql = SQL.X.Select().From(_h).Skip(5).Top(10).OrderBy(_h.Year);
 
 // ... Read by [DataReader] or [DataTable]
 ```
