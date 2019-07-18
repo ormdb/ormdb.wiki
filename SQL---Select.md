@@ -47,6 +47,16 @@ if( _onlyActive ){
 
 Following section demonstrates using **JOIN** clause.
 ```C#
+var _sql = SQL.X.Select().From(_h).LeftJoin(_l, _l.Year==_h.Year & _l.Id == _h.Id )
+    _sql.Where = _h.Year.In(new[] {2018, 2019}) &
+                 _h.Id.IsNotNull();
+
+// ... Read by [DataReader] or [DataTable]
+```
+<br/>
+
+Following section demonstrates using **JOIN** clause.
+```C#
 var _sql = SQL.X.Select().From(_h);
     _sql.LeftJoin(_l, (_l.Year == _h.Year) & (_l.Id == _h.Id) )
     _sql.Where = _h.Year.In(new[] {2018, 2019}) &
