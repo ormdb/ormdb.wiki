@@ -32,8 +32,7 @@ OrmDB works across .NET ADO providers as shown below.
 ## How to use
 An example for selecting records with join:
 ```C#
-var _sql = SQL.X.Select().From(_h, _h.Id=1234)
-           .Skip(5).Top(10).OrderBy(_h.Id.DESC());
+SQL.X.Select().From(_h, _h.Id=1234).Skip(5).Top(10).OrderBy(_h.Id.DESC());
 ```
 
 <br/>
