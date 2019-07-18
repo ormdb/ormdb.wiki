@@ -1,4 +1,4 @@
-# OrmDB - a ORM tool for .Net / .Net.Core
+![](https://secure.gravatar.com/avatar/94fac54dbff997be51b5dc0096e0d40b)
 
 Welcome to OrmDb documentation Wiki pages. Here you will find all information you need to know better OrmDb and how you can work.
 
