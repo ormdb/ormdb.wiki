@@ -14,17 +14,17 @@ namespace SQL {
 
 **Remarks**
 
-Some fields need to be inserted with their default/initial values. **`SetInitials`** parameter is set **`true`** for setting fields with their initial-value. This parameter is **`false`** by default.
+Some columns need to be inserted with their default/initial values. **`SetInitials`** parameter is set **`true`** for setting columns with their initial-value. This parameter is **`false`** by default.
 
-Fields which are specified **`SetInitials = true`**, accepts values shown below.
+Columns which are specified **`SetInitials = true`**, accepts values shown below.
 
-|FieldType    |.NET type                                                                |Value         |
-|-------------|-------------------------------------------------------------------------|--------------|
-|FieldString  |`System.String`                                                          |String.Empty  |
-|FieldNumeric |Any .NET numeric types such as `int`, `sigle`, `double`, `decimal` etc.  |0             |
-|FieldBoolean |`System.Boolean`                                                         |false         |
-|FieldBinary  |`System.Byte[]`                                                          |x0            |
-|FieldRef     |Reference for `User PreDefined` field                                    |depends on reference FieldType|
+|ColumnType    |.NET type                                                                |Value         |
+|--------------|-------------------------------------------------------------------------|--------------|
+|ColumnString  |`System.String`                                                          |String.Empty  |
+|ColumnNumeric |Any .NET numeric types such as `int`, `sigle`, `double`, `decimal` etc.  |0             |
+|ColumnBoolean |`System.Boolean`                                                         |false         |
+|ColumnBinary  |`System.Byte[]`                                                          |x0            |
+|ColumnRef     |Reference for `User PreDefined` column                                   |depends on reference ColumnType|
 
 <br/>
 
@@ -49,7 +49,7 @@ for (n = 1; (n <= 100); n++) {
 
 _sql.Execute(_cn);
 ```
-> In this sample, the field **`h.EnteredDate`** was not specified. Sql engine of **`OrmDb`** sets the field with its inital value according to its type.
+> In this sample, the column **`h.EnteredDate`** was not specified. Sql engine of **`OrmDb`** sets the column with its inital value according to its type.
 
 <br/>
 
