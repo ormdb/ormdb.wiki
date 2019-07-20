@@ -37,17 +37,17 @@ Columns which are specified **`SetInitials = true`**, accepts values shown below
 Following section demonstrates **single table insertion**. DocDate is accepted as 0(zero).
 
 ```C#
-var _sql = SQL.X.Insert(_h, SetInitials:true);
+var sql = SQL.X.Insert(_h, SetInitials:true);
 
 for (n = 1; (n <= 100); n++) {
-    var _row = _sql.AddRow();
+    var _row = sql.AddRow();
         _row(_h.Year) = 2017;
         _row(_h.Id) = 1000;
         _row(_h.Note) = "Note -" + n.toString();
         //_row(_h.DocDate) = now().ToString("yyyyMMdd");
 }
 
-_sql.Execute(_cn);
+sql.Execute(_cn);
 ```
 > In this sample, the column **`h.EnteredDate`** was not specified. Sql engine of **`OrmDb`** sets the column with its inital value according to its type.
 
@@ -56,7 +56,7 @@ _sql.Execute(_cn);
 Following section demonstrates **multiple table insertion**.
 
 ```C#
-var _sql = SQL.X.Query();
+var sql = SQL.X.Query();
 
 // Deleting old records...
 sql.Delete(_h);
