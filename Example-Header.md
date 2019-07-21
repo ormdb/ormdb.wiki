@@ -43,9 +43,9 @@ using System.Diagnostics;
 
 public class test
 {
-    private TableHeader _h = new TableHeader();
-    private TableHeader _l = new TableLines();
-    private Connection _cn;
+    private TableHeader h = new TableHeader();
+    private TableHeader l = new TableLines();
+    private Connection cn;
 
     public void main()
     {
@@ -54,7 +54,7 @@ public class test
                          "localhost,1433", "db01", "uname", "****");
 
         // connection is being initialized...
-        _cn = Manager.Create("MSSQL_1");
+        cn = Manager.Create("MSSQL_1");
     }
 }
 ```
