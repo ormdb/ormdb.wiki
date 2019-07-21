@@ -47,7 +47,7 @@ for (n = 1; (n <= 100); n++) {
         //row(h.DocDate) = now().ToString("yyyyMMdd");
 }
 
-sql.Execute(_cn);
+sql.Execute(cn);
 ```
 > In this sample, the column **`h.EnteredDate`** was not specified. Sql engine of **`OrmDb`** sets the column with its inital value according to its type.
 
