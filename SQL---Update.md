@@ -30,7 +30,7 @@ var sql = SQL.X.Update(h, h.Id == 9999);
         row(h.Note) = "new note";
         row(h.IsActive) = not h.IsActive;
 
-_sql.Execute(cn);
+sql.Execute(cn);
 ```
 
 <br/>
@@ -46,7 +46,7 @@ var sql = SQL.X.Query;
     var row2 = sql.Update(l, l.Id == 9999).Values;
         row2(l.Note) = "new note";
 
-_sql.Execute(cn);
+sql.Execute(cn);
 ```
 
 <br/>
@@ -61,7 +61,7 @@ var sql = SQL.X.Update(h);
     var row = sql.Values;
         row(h.IsActive) = not h.IsActive
 
-_sql.Execute(cn);
+sql.Execute(cn);
 ```
 >This sample updates the header records which contain DocumentLine that is greather than 3 in lines-table.
 
