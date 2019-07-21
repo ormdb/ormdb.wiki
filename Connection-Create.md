@@ -23,7 +23,7 @@ namespace Connection {
 Following section demonstrates how to create a connection as **`ImmediatelyConnect`**.
 ```C#
 // connection is initialized and opened immediately.
-var _cn = OrmDB.Connection.Manager.CreateAndOpen("MSSQL");  
+var cn = OrmDB.Connection.Manager.CreateAndOpen("MSSQL");  
 ```
 
 <br/>
@@ -31,7 +31,7 @@ var _cn = OrmDB.Connection.Manager.CreateAndOpen("MSSQL");
 Following section demonstrates how to create a connection as **`AutoConnection`**.
 ```C#
 // Initializing the connection.
-var _cn = OrmDB.Connection.Manager.Create("MSSQL"); 
+var cn = OrmDB.Connection.Manager.Create("MSSQL"); 
 
 // Connection is opened for first execution.
    ...
@@ -41,10 +41,9 @@ var _cn = OrmDB.Connection.Manager.Create("MSSQL");
 Following section demonstrates how to create a connection as **`AutoConnection`**.
 ```C#
 // Initializing the connection.
-var _cn = OrmDB.Connection.Manager.Create("MSSQL", AutoConnect:false); 
+var cn = OrmDB.Connection.Manager.Create("MSSQL", AutoConnect:false); 
 
 // Connection is NOT opened for first execution; must be opened manually.
-_cn.Open();
+cn.Open();
 
 ```
-
