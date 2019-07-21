@@ -27,16 +27,16 @@ namespace Connection {
 Following section demonstrates **`TRUNCATE`** the table(s).
 
 ```C#
-_cn.DDL.Truncate(_h);             // single table by instance
+cn.DDL.Truncate(h);             // single table by instance
 
-_cn.DDL.Truncate({_h, _l});       // multi table by instance
+cn.DDL.Truncate({h, l});        // multi table by instance
 
-_cn.DDL.Truncate("table1");       // single table by name
+cn.DDL.Truncate("table1");      // single table by name
 
 ```
 
 Following section demonstrates how to generate **`TRUNCATE`** script.
 
 ```C#
-var _script = _cn.DDL.Truncate(_h, true);
+var script = cn.DDL.Truncate(h, true);
 ```
