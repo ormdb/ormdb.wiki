@@ -28,13 +28,13 @@ namespace Connection {
 
 >Examples shown below needs the [Example Header](Example-Header).
 
-Following section demonstrates importing data in table(_h) from one connection to another.
+Following section demonstrates importing data in table(h) from one connection to another.
 ```C#
-// _cn1 : Target connection.
-// _cn2 : Source connection which has the data.
+// cn1 : Target connection.
+// cn2 : Source connection which has the data.
 
-_cn1.ImportData(TableName: _h.Name, 
-                SourceConnection: _cn2 , 
+cn1.ImportData(TableName: h.Name, 
+                SourceConnection: cn2 , 
                 CallBack: (string TableName, string Message, long Count, long TotalCount) =>
                 {
                     if (Count == (long)0)
