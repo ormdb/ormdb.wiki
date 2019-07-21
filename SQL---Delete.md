@@ -26,7 +26,7 @@ namespace SQL {
 Following section demonstrates **regular deletion**.
 
 ```C#
-SQL.X.Delete(_h, _h.Id == 9999).Execute(_cn);
+SQL.X.Delete(h, h.Id == 9999).Execute(cn);
 ```
 
 <br/>
@@ -34,11 +34,11 @@ SQL.X.Delete(_h, _h.Id == 9999).Execute(_cn);
 Following section demonstrates **multiple deletion**.
 
 ```C#
-var _sql = SQL.X.Query();
-    _sql.Delete(_h, _h.Id == 9999);
-    _sql.Delete(_l, _l.Id == 9999);
+var sql = SQL.X.Query();
+    sql.Delete(h, h.Id == 9999);
+    sql.Delete(l, l.Id == 9999);
 
-    _sql.Execute(_cn);
+    sql.Execute(cn);
 ```
 
 <br/>
@@ -46,11 +46,11 @@ var _sql = SQL.X.Query();
 Following section demonstrates **deletion with join**.
 
 ```C#
-var _sql = SQL.X.Delete(_h);
-    _sql.InnerJoin(_l, (_l.Year == _h.Year) & (_l.Id == _h.Id) );
-    _sql.Where = (_l.LineId > 3);
+var sql = SQL.X.Delete(h);
+    sql.InnerJoin(l, (l.Year == h.Year) & (l.Id == h.Id) );
+    sql.Where = (l.LineId > 3);
 
-    _sql.Execute(_cn);
+    sql.Execute(cn);
 ```
 >This sample deletes the header records which contain DocumentLine that is greather than 3 in lines-table.
 
