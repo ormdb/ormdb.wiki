@@ -10,7 +10,7 @@ To retrieve data using a **`DataTableReader`**, create an instance of a SQL.IQue
 |Moving the cursor on the records.                | Yes                 | No            |
 |Getting RecordCount                              | Yes                 | No            |
 |ToDataTable support                              | Yes                 | No            |
-|Reading By One Binded-Field-Info                 | No                  | Yes           |
+|Reading By One Binded-Column-Info                | No                  | Yes           |
 |Cursor Mode                                      | READ_ONLY or UPDATE | FORWARD_ONLY  |
 
 <br/>
@@ -24,27 +24,29 @@ To retrieve data using a **`DataTableReader`**, create an instance of a SQL.IQue
 Following example iterates through a DataReader object and returns two columns from each row.
 
 ```C#
-var _sql = SQL.X.Select(_h.Note, _h.DocDate).From(_h);
-var _dr = _sql.ExecuteReader(_cn);
+var sql = SQL.X.Select(h.Note, h.DocDate).From(h);
+var dr = sql.ExecuteReader(cn);
 ```
 
 <br/>
 
->iterate by field-name
+>iterate by column-name
 ```C#
-foreach (var _r in _dr) {
-    var _note = _r("Note").ToString();
-    var _date = _r("DocDate").ToDateTime();
+foreach (var row in dr) {
+    Console.WriteLine("Note={0}, Date={1}", 
+                       row("Note").ToString(), 
+                       row("DocDate").ToDateTime());
 }
 ```
 
 <br/>
 
->iterate by field-info. (faster than before) <= **REGULAR**
+>iterate by column-info. (faster than before) <= **REGULAR**
 ```C#
-foreach (var _r in _dr) {
-    var _note = _r(_h.Note).ToString();
-    var _date = _r(_h.DocDate).ToDateTime();
+foreach (var row in dr) {
+    Console.WriteLine("Note={0}, Date={1}", 
+                       row(h.Note).ToString(), 
+                       row(h.DocDate).ToDateTime());
 }
 ```
 
@@ -52,22 +54,24 @@ foreach (var _r in _dr) {
 
 >iterate by selection index info. (faster than before)
 ```C#
-foreach (var _r in _dr) {
-    var _note = _r(0).ToString();
-    var _date = _r(1).ToDateTime();
+foreach (var row in dr) {
+    Console.WriteLine("Note={0}, Date={1}", 
+                       row(0).ToString(), 
+                       row(1).ToDateTime());
 }
 ```
 
 <br/>
 
->iterate by binded-field. (faster than before)
+>iterate by binded-column. (faster than before)
 ```C#
-var _f1 = _dr.Field(_h.Note);
-var _f2 = _dr.Field(_h.DocDate);
+var f1 = dr(h.Note);
+var f2 = dr(h.DocDate);
 
-foreach (var _r in _dr) {
-    var _note = _f1.ToString();
-    var _date = _f2.ToDateTime();
+foreach (var row in dr) {
+    Console.WriteLine("Note={0}, Date={1}", 
+                       f1.ToString(), 
+                       f2.ToDateTime());
 }
 ```
 
@@ -75,10 +79,10 @@ foreach (var _r in _dr) {
 
 |Reading By             | Performance    | Memory Consumption          |
 |-----------------------|----------------|-----------------------------|
-|field-name             | 0.0000057 ms   | new instance for per field  |
-|field-info             | 0.0000035 ms   | new instance for per field  (REGULAR)|
-|index info             | 0.0000028 ms   | new instance for per field  |
-|binded                 | 0.0000025 ms   | one instance for all fields |
+|column-name            | 0.0000057 ms   | new instance for per column  |
+|column-info            | 0.0000035 ms   | new instance for per column (REGULAR)|
+|index info             | 0.0000028 ms   | new instance for per column  |
+|binded                 | 0.0000025 ms   | one instance for all columns |
 
 > Record Count= 1200, Network= CAT6 gigabit, Server= MsSQL 2016
 
