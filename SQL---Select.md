@@ -25,7 +25,7 @@ namespace SQL {
 
 Following section demonstrates **Reqular Select**.
 ```C#
-var _sql = SQL.X.Select(h.Year, h.Id).From(h);
+var sql = SQL.X.Select(h.Year, h.Id).From(h);
 
 // ... Read by [DataReader] or [DataTable]
 ```
@@ -33,12 +33,12 @@ var _sql = SQL.X.Select(h.Year, h.Id).From(h);
 
 Following section demonstrates using **Conditional Where** clause.
 ```C#
-var _sql = SQL.X.Select(h.Year, h.Id).From(h);
-    _sql.Where = (h.Year == 2017)
+var sql = SQL.X.Select(h.Year, h.Id).From(h);
+    sql.Where = (h.Year == 2017)
 
 var _onlyActive = true;
 if( _onlyActive ){
-    _sql.Where = _sql.Where & (h.IsActive == true)
+    sql.Where = sql.Where & (h.IsActive == true)
 }
 
 // ... Read by [DataReader] or [DataTable]
@@ -47,9 +47,9 @@ if( _onlyActive ){
 
 Following section demonstrates using **JOIN** clause.
 ```C#
-var _sql = SQL.X.Select().From(h).LeftJoin(l, l.Year==h.Year & l.Id == h.Id )
-    _sql.Where = h.Year.In(new[] {2018, 2019}) &
-                 h.Id.IsNotNull();
+var sql = SQL.X.Select().From(h).LeftJoin(l, l.Year==h.Year & l.Id == h.Id )
+    sql.Where = h.Year.In(new[] {2018, 2019}) &
+                h.Id.IsNotNull();
 
 // ... Read by [DataReader] or [DataTable]
 ```
@@ -57,7 +57,7 @@ var _sql = SQL.X.Select().From(h).LeftJoin(l, l.Year==h.Year & l.Id == h.Id )
 
 Following section demonstrates using **SKIP** and **TOP** clause.
 ```C#
-var _sql = SQL.X.Select().From(h).Skip(5).Top(10).OrderBy(h.Year);
+var sql = SQL.X.Select().From(h).Skip(5).Top(10).OrderBy(h.Year);
 
 // ... Read by [DataReader] or [DataTable]
 ```
@@ -69,7 +69,7 @@ Following section demonstrates using **GROUP BY** clause.
 var _yr_min = h.Year.MIN().AS("_date_min");
 var _yr_max = h.Year.MAX().AS("_date_max");
 
-var _sql = SQL.X.Select(h.Id, _yr_min, _yr_max).From(h).GroupBy(h.Id);
+var sql = SQL.X.Select(h.Id, _yr_min, _yr_max).From(h).GroupBy(h.Id);
 
 // ... Read by [DataReader] or [DataTable]
 ```
@@ -78,13 +78,12 @@ var _sql = SQL.X.Select(h.Id, _yr_min, _yr_max).From(h).GroupBy(h.Id);
 
 Following section demonstrates using **UNION** clause.
 ```C#
-var _union= SQL.X.Union();
-    _union.RemoveDuplicates = true;
+var sql= SQL.X.Union();
+    sql.RemoveDuplicates = true;
 
-    _union.Select().From(h, h.Id == 1000).Top(1).OrderBy(h.Id);
-    _union.Select().From(h, h.Id == 2000).Top(1).OrderBy(h.Id);
-
-var _sql = _union.OrderBy(h.DocDate)
+    sql.Select().From(h, h.Id == 1000).Top(1).OrderBy(h.Id);
+    sql.Select().From(h, h.Id == 2000).Top(1).OrderBy(h.Id);
+    sql.OrderBy(h.DocDate);
 
 // ... Read by [DataReader] or [DataTable]
 ```
@@ -93,13 +92,13 @@ var _sql = _union.OrderBy(h.DocDate)
 
 Following section demonstrates using **SUB SELECT** clause.
 ```C#
-var _q1 = SQL.X.Select().From(h, h.Id == 1000).ToSubQuery();
-var _q2 = SQL.X.Select().From(h, h.Id == 2000).ToSubQuery();
+var sq1 = SQL.X.Select().From(h, h.Id == 1000).ToSubQuery();
+var sq2 = SQL.X.Select().From(h, h.Id == 2000).ToSubQuery();
 
-var _sql = SQL.X.Select();
-    _sql.From(_q1);
-    _sql.LeftJoin(_q2, _q2(h.Id) == _q1(l.Id));
-    _sql.Where = (_q1(h.Year) == 2017);
+var sql = SQL.X.Select();
+    sql.From(sq1);
+    sql.LeftJoin(sq2, sq2(h.Id) == sq1(l.Id));
+    sql.Where = (sq1(h.Year) == 2017);
 
 // ... Read by [DataReader] or [DataTable]
 ```
@@ -108,9 +107,9 @@ var _sql = SQL.X.Select();
 
 Following section demonstrates using **SUB SELECT** in a **WHERE** block.
 ```C#
-var _q1 = SQL.X.Select(h.DocumentId.DISTINCT()).From(h, h.Id == 1000).ToSubQuery();
+var sq = SQL.X.Select(h.DocumentId.DISTINCT()).From(h, h.Id == 1000).ToSubQuery();
 
-var _sql = SQL.X.Select().From(_q1, h.Id == _q1);
+var sql = SQL.X.Select().From(h, h.Id == sq);
 
 // ... Read by [DataReader] or [DataTable]
 ```
