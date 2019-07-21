@@ -18,7 +18,7 @@ namespace Connection {
                                 OnlyGenerateScript = false){}
 
        public string CreateTable(string TableName,
-                          IEnumerable<Table.Field> Fields, 
+                          IEnumerable<Table.Column> Columns, 
                          .IndexInfo PrimaryKeyInfo = null, 
                           SchemaPrefix = Manager.DefaultSchemaPrefix, 
                           OnlyGenerateScript = false){}
@@ -38,12 +38,12 @@ Following section demonstrates creating a table.
 ```C#
 
 // create the table.
-_cn.DDL.GetTableScript(_h);
+cn.DDL.GetTableScript(h);
 
 ```
 
 Following section demonstrates how to generate **`CREATE TABLE`** script.
 
 ```C#
-var _script1 = _cn.DDL.GetTableScript(_h, OnlyGenerateScript:true);
+var script1 = cn.DDL.GetTableScript(h, OnlyGenerateScript:true);
 ```
