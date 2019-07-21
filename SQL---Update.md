@@ -24,13 +24,13 @@ namespace SQL {
 Following section demonstrates **regular update**.
 
 ```C#
-var _sql = SQL.X.Update(_h, _h.Id == 9999);
+var sql = SQL.X.Update(h, h.Id == 9999);
 
-    var _row = _sql.Values;
-        _row(_h.Note) = "new note";
-        _row(_h.IsActive) = not _h.IsActive;
+    var row = sql.Values;
+        row(h.Note) = "new note";
+        row(h.IsActive) = not h.IsActive;
 
-_sql.Execute(_cn);
+_sql.Execute(cn);
 ```
 
 <br/>
@@ -38,15 +38,15 @@ _sql.Execute(_cn);
 Following section demonstrates **multiple update**.
 
 ```C#
-var _sql = SQL.X.Query;
+var sql = SQL.X.Query;
 
-    var _row1 = _sql.Update(_h, _h.Id == 9999).Values;
-        _row1(_h.Note) = "new note";
+    var row1 = sql.Update(h, h.Id == 9999).Values;
+        row1(h.Note) = "new note";
 
-    var _row2 = _sql.Update(_l, _l.Id == 9999).Values;
-        _row2(_l.Note) = "new note";
+    var row2 = sql.Update(l, l.Id == 9999).Values;
+        row2(l.Note) = "new note";
 
-_sql.Execute(_cn);
+_sql.Execute(cn);
 ```
 
 <br/>
@@ -54,14 +54,14 @@ _sql.Execute(_cn);
 Following section demonstrates **update with join**.
 
 ```C#
-var _sql = SQL.X.Update(_h);
-    _sql.InnerJoin(_l, (_l.Year == _h.Year) & (_l.Id == _h.Id) );
-    _sql.Where = (_l.LineId > 3);
+var sql = SQL.X.Update(h);
+    sql.InnerJoin(l, (l.Year == h.Year) & (l.Id == h.Id) );
+    sql.Where = (l.LineId > 3);
 
-    var _row = _sql.Values;
-        _row(_h.IsActive) = not _h.IsActive
+    var row = sql.Values;
+        row(h.IsActive) = not h.IsActive
 
-_sql.Execute(_cn);
+_sql.Execute(cn);
 ```
 >This sample updates the header records which contain DocumentLine that is greather than 3 in lines-table.
 
