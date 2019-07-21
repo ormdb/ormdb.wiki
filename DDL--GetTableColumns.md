@@ -24,12 +24,12 @@ namespace Connection {
 |Ordinal          | Column identification number.                                            |
 |AllowDBNull      | Nullability of the column.                                               |
 |DefaultValue     | Default value of the column.                                             |
-|NumericPrecision | Precision of approximate numeric fields. This value describes the Maximum length, in characters, for binary data, character data, or text and image data.                                         |
+|NumericPrecision | Precision of approximate numeric columns. This value describes the Maximum length, in characters, for binary data, character data, or text and image data.                                         |
 |NumericScale     | Scale of approximate numeric data.                                       |
 |IsKey            | Is Column in primary-key.                                                |
 |DataTypeName     | Database type name of the column.                                        |
 |DataType         | .Net system type of the column.                                          |
-|TableFieldType   | Table definition type of the column.                                     |
+|TableColumnType   | Table definition type of the column.                                     |
 
 <br/>
 
@@ -42,8 +42,8 @@ namespace Connection {
 Following section demonstrates reading the columns of a table **by its instance**.
 
 ```C#
-foreach (var _col in _cn.DDL.GetTableColumns(_h))
-    Debug.WriteLine($"{_col.Catalog}.{_col.Schema}.{_col.Table}.{_col.Name}");
+foreach (var col in cn.DDL.GetTableColumns(h))
+    Debug.WriteLine($"{col.Catalog}.{col.Schema}.{col.Table}.{col.Name}");
 
 ```
 
@@ -52,6 +52,6 @@ foreach (var _col in _cn.DDL.GetTableColumns(_h))
 Following section demonstrates reading the columns a of table **by its name**.
 
 ```C#
-foreach (var _colin _cn.DDL.GetTableColumns("table_name"))
-    Debug.WriteLine($"{_col.Catalog}.{_col.Schema}.{_col.Table}.{_col.Name}");
+foreach (var col in cn.DDL.GetTableColumns("table_name"))
+    Debug.WriteLine($"{col.Catalog}.{col.Schema}.{col.Table}.{col.Name}");
 ```
