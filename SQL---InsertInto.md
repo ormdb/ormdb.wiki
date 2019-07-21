@@ -31,12 +31,11 @@ Make sure the order of the values is in the same order as the columns in the tar
 Following section demonstrates **regular insertion from select**.
 
 ```C#
-var _sql = SQL.X.Select(_h.Const(2018).AS(_h.Year), 
-                        _h.Id,
-                        _h.Note,
-                        _h.DocDate,
-                        ).From(_h, _h.Year == 2017);
+var sql = SQL.X.Select(h.Const(2018).AS(h.Year), 
+                       h.Id,
+                       h.Note,
+                       h.DocDate).From(h, h.Year == 2017);
 
 //copies records in 2017 into same table as 2018
-SQL.X.InsertInto(_h, _sql).Execute(_cn);
+SQL.X.InsertInto(h, sql).Execute(cn);
 ```
