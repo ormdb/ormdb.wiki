@@ -31,14 +31,14 @@ Following section demonstrates how to drop index of a table.
 
 ```C#
 
-_cn.DDL.DropIndex(_h, _h.Indexes.First());       // by table instance
+cn.DDL.DropIndex(h, h.Indexes.First());       // by table instance
 
-_cn.DDL.DropIndex("table1", "index_name");       // by table name
+cn.DDL.DropIndex("table1", "index_name");       // by table name
 
 ```
 
 Following section demonstrates how to generate **`DROP INDEX`** script.
 
 ```C#
-var _script = _cn.DDL.DropIndex("table1", "index_name", true);
+var script = cn.DDL.DropIndex("table1", "index_name", true);
 ```
