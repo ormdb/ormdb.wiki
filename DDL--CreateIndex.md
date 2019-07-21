@@ -23,7 +23,7 @@ namespace Connection {
 
         public string CreateIndex(string TableName,
                                   bool IsUnique,
-                                  IEnumerable<string> FieldNames,
+                                  IEnumerable<string> ColumnNames,
                                   string IndexName = null,
                                   bool OnlyGenerateScript = false){}
 ```
@@ -40,15 +40,15 @@ Following section demonstrates how to create index for a table.
 ```C#
 
 // by table instance
-_cn.DDL.CreateIndex(_h, _h.Indexes.First(), "my_index");
+cn.DDL.CreateIndex(h, h.Indexes.First(), "my_index");
 
 // by table name
-_cn.DDL.CreateIndex("table1", true, new[] { "field1", "field2" }, "my_index");
+cn.DDL.CreateIndex("table1", true, new[] { "column1", "column2" }, "my_index");
 
 ```
 
 Following section demonstrates how to generate **`DROP INDEX`** script.
 
 ```C#
-var _script = _cn.DDL.CreateIndex(_h, _h.Indexes.First(), "my_index", true);
+var script = cn.DDL.CreateIndex(h, h.Indexes.First(), "my_index", true);
 ```
