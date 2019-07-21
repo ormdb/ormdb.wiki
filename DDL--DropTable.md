@@ -30,16 +30,16 @@ namespace Connection {
 Following section demonstrates how to drop table.
 
 ```C#
-_cn.DDL.DropTable(_h);             // single table by instance
+cn.DDL.DropTable(h);              // single table by instance
 
-_cn.DDL.DropTable({_h, _l});       // multi table by instance
+cn.DDL.DropTable({h, l});         // multi table by instance
 
-_cn.DDL.DropTable("table1");       // single table by name
+cn.DDL.DropTable("table1");       // single table by name
 
 ```
 
 Following section demonstrates how to generate **`DROP TABLE`** script.
 
 ```C#
-var _script = _cn.DDL.DropTable(_h, true);
+var script = cn.DDL.DropTable(h, true);
 ```
