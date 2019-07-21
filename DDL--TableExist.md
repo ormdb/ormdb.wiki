@@ -22,7 +22,7 @@ Following section demonstrates determining whether the specified [Table] exists.
 
 ```C#
 
-Debug.WriteLine($"[table1] = { (_cn.DDL.TableExist("table1") ? "exists" : "N/A") }");
+Debug.WriteLine($"[table1] = { (cn.DDL.TableExist("table1") ? "exists" : "N/A") }");
 
-Debug.WriteLine($"[{_h.Name}] = { (_cn.DDL.TableExist(_h) ? "exists " : "N/A") }");
+Debug.WriteLine($"[{h.Name}] = { (cn.DDL.TableExist(h) ? "exists " : "N/A") }");
 ```
