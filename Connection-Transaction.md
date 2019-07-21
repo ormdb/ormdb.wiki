@@ -4,7 +4,7 @@
 BeginTrans method starts a new transaction. A Transaction cannot be created , if there is an another transaction already in progress.
 
 ```C#
-_cn.BeginTrans();
+cn.BeginTrans();
 ```
 >This example needs the [Example Header](Example-Header).
 
@@ -15,7 +15,7 @@ You can set the **`AutoTrans`** property in order to start **`Transaction`** aut
 ```C#
 using Odb;
 
-var _cn = Connection.Manager.Create("MSSQL", AutoTrans:true);
+var cn = Connection.Manager.Create("MSSQL", AutoTrans:true);
 ```
 >This example needs the [Example Header](Example-Header).
 
@@ -30,7 +30,7 @@ CommitTrans method saves all the changes made since the last BeginTrans method c
 If a **connection** is opened as **`AutoTrans = true`** then each time **`CommitTrans`** method is invoked, a new transaction is created automatically.
 
 ```C#
-_cn.CommitTrans();
+cn.CommitTrans();
 ```
 >This example needs the [Example Header](Example-Header).
 
@@ -39,7 +39,7 @@ _cn.CommitTrans();
 If a **connection** is opened as **`AutoTrans = false`**, you can always start a new transaction as shown below.
 
 ```C#
-_cn.CommitTrans(AutoStartTrans:true);
+cn.CommitTrans(AutoStartTrans:true);
 ```
 >This example needs the [Example Header](Example-Header).
 
@@ -52,7 +52,7 @@ RollbackTrans method cancels all changes made since the last BeginTrans method c
 If a **connection** is opened as **`AutoTrans = true`** , then each time **`RollbackTrans`** method is invoked, a new transaction is created automatically.
 
 ```C#
-_cn.RollbackTrans();
+cn.RollbackTrans();
 ```
 >This example needs the [Example Header](Example-Header).
 
@@ -61,7 +61,7 @@ _cn.RollbackTrans();
 If a **connection** is opened as **`AutoTrans = false`**, you can always start a new transaction as shown below.
 
 ```C#
-_cn.RollbackTrans(AutoStartTrans:true);
+cn.RollbackTrans(AutoStartTrans:true);
 ```
 >This example needs the [Example Header](Example-Header).
 
