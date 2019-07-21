@@ -14,37 +14,38 @@
 
 Following section demonstrates **reading by DataTable**.
 ```C#
-var _sql = SQL.X.Select(_h.Note, _h.DocDate).From(_h);
-var _dt = _sql.Execute(_cn);
+var sql = SQL.X.Select(h.Note, h.DocDate).From(h);
+var dt = sql.Execute(cn);
 
-    foreach (var _r in _dt) {
-        var _note = _r(_h.Note).ToString();
-        var _date = _r(_h.DocDate).ToDateTime();
+    foreach (var row in dt) {
+        Console.WriteLine("Note={0}, Date={1}", 
+                           row(h.Note).ToString(), 
+                           row(h.DocDate).ToDateTime());
     }
-    var _record_count = _dt.count();
+    var record_count = dt.count();
 ```
 
 <br/>
 
 Following section demonstrates **CRUD** operation using by **DataTable**.
 ```C#
-var _sql = SQL.X.Select().From(_h);
-var _dt = _sql.Execute(_cn, ForUpdate:true);
+var sql = SQL.X.Select().From(h);
+var dt = sql.Execute(cn, ForUpdate:true);
 
 // deleting the row at position 1
-_dt.Delete(1);
+dt.Delete(1);
 
 // updating the row at position 5
-_dt(5, _h.Note)="NEW VALUE";
+dt(5, h.Note)="NEW VALUE";
 
 // appending new row.
-var _row = _dt.AddRow();
-    _row(_h.Year)=2017;
-    _row(_h.Id)=1000;
-    _row(_h.Note)="REC-01872-HF";
-    _row(_h.Date)=(int)Now.ToString("yyyyMMdd");
-    _row(_h.IsActive)=false;
+var row = dt.AddRow();
+    row(h.Year)=2017;
+    row(h.Id)=1000;
+    row(h.Note)="REC-01872-HF";
+    row(h.Date)=(int)Now.ToString("yyyyMMdd");
+    row(h.IsActive)=false;
 
 // datatable modification is being pushed to the server.
-_dt.Update();
+dt.Update();
 ```
