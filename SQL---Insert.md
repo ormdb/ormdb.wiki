@@ -63,8 +63,8 @@ sql.Delete(h);
 sql.Delete(l);
 
 // Inserting new records...
-var h_inserter = sql.Insert(h);
-var l_inserter = sql.Insert(l);
+var header_inserter = sql.Insert(h);
+var line_inserter = sql.Insert(l);
 
 for (n = 1; n <= 100; n++) {
    var year = 2017;
@@ -72,7 +72,7 @@ for (n = 1; n <= 100; n++) {
    var note= "Note -" + n.toString();
 
     // Appending a new row to HEADER.
-    var head = h_inserter.AddRow();
+    var head = header_inserter.AddRow();
         head(h.Year) = year;
         head(h.Id) = id;
         head(h.Note) = note;
@@ -80,7 +80,7 @@ for (n = 1; n <= 100; n++) {
 
     for (m = 1; (m <= 3); m++) {
         // new row is being appended to DETAIL.
-        var line = l_inserter.AddRow();
+        var line = line_inserter.AddRow();
             line(l.FiscalYear) = year;
             line(l.CompanyId) = id;
             line(l.LineId) = m;
