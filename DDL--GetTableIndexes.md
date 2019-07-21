@@ -33,15 +33,15 @@ namespace Connection {
 Following section demonstrates reading the indexes of table **by its instance**.
 
 ```C#
-foreach (var _index in _cn.DDL.GeTableIndexes("table_name")){
+foreach (var index in cn.DDL.GeTableIndexes("table_name")){
 
-    Debug.WriteLine($"{_index.Name}, is primary={_index.IsPrimary}");
+    Debug.WriteLine($"{index.Name}, is primary={index.IsPrimary}");
 
     Debug.WriteLine($"Columns");
     Debug.WriteLine($"----------------------------");
 
-    foreach (var _column in _index.Columns){
-        Debug.WriteLine($"{_column .Name} {(_index.IsDescending? "DESC" : "ASC")}");
+    foreach (var column in index.Columns){
+        Debug.WriteLine($"{column .Name} {(index.IsDescending? "DESC" : "ASC")}");
     }
 }
 ```
@@ -51,6 +51,6 @@ foreach (var _index in _cn.DDL.GeTableIndexes("table_name")){
 Following section demonstrates reading the indexes of table **by its name**.
 
 ```C#
-foreach (var _index in _h.Indexes)
-    Debug.WriteLine($"{_index.Name}, is primary={_index.IsPrimary}");
+foreach (var index in h.Indexes)
+    Debug.WriteLine($"{index.Name}, is primary={index.IsPrimary}");
 ```
