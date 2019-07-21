@@ -30,12 +30,12 @@ namespace Connection {
 Following section demonstrates retrieving the tables from database.
 
 ```C#
-var _tables = _cn.DDL.GetTables();
+var tables = cn.DDL.GetTables();
 
-var _table_count = _tables.Count;
+var table_count = tables.Count;
 
-foreach (var _table in _tables) {
-    System.Diagnostics.Debug.WriteLine($"{_table.Catalog}.{_table.Schema}.{_table.Name}");
+foreach (var table in tables) {
+    System.Diagnostics.Debug.WriteLine($"{table.Catalog}.{table.Schema}.{table.Name}");
 }
 
 ```
