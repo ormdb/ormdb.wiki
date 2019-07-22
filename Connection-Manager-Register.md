@@ -7,7 +7,7 @@ In **`OrmDb`** you use a Connection object to connect to a data source by supply
 namespace Connection {
     public class Manager {
 
-        public static void Register(Provider.Type ProviderType, 
+        public static void Register(Provider.Type Provider.Type, 
                                     string Host, 
                                     string DatabaseName, 
                                     string UserName, 
@@ -35,7 +35,7 @@ Each register operation initializes a connection-information. This information c
 |              |Description                                                    |
 |--------------|-------------------------------------------------------------- |
 |RegisterId    |is Name/Id of the registration.                                |
-|ProviderType  |is one of the types in `Odb.Connection.ProviderType`.          |
+|ProviderType  |is one of the types in `Odb.Connection.Provider.Type`.          |
 |HostName      |is `host-info` of the database-server to be connected.         |
 |DatabaseName  |is `name` of the database to be connected.                     |
 |UserName      |is `user-name` to use when making the connection.              |
