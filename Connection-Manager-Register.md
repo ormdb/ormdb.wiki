@@ -59,13 +59,13 @@ using OrmDB.Connection;
 Manager.Register(Id:"MSSQL", Provider.Type.MsSql,
                  "host,<port>", "<database>", "user", "****");
 
-Manager.Register(Id: "MYSQL", Provider.Type.MySql,
+Manager.Register(Id:"MYSQL", Provider.Type.MySql,
                  "host,<port>", "<database>", "user", "****");
 
-Manager.Register(Id: "PGSQL", Provider.Type.PostgreSql,
+Manager.Register(Id:"PGSQL", Provider.Type.PostgreSql,
                  "host,<port>", "<database>", "user", "****");
 
-Manager.Register(Id: "ORACL", Provider.Type.Oracle,
+Manager.Register(Id:"ORACL", Provider.Type.Oracle,
                  "host,<port>", "<database>", "user", "****");
 
 ```
