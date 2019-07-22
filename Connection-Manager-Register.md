@@ -56,21 +56,17 @@ Following section demonstrate how to register a connection.
 using OrmDB.Connection;
 
 
-Manager.Register(Id:"MSSQL", ProviderType: Provider.Type.MsSql, 
-                 Host: "localhost,1433", DatabaseName: "<database-name>",
-                 UserName: "sa", Password: "123");
+Manager.Register(Id:"MSSQL", Provider.Type.MsSql,
+                 "host,<port>", "<database>", "user", "****");
 
-Manager.Register(Id: "MYSQL", ProviderType: Provider.Type.MySql, 
-                 Host: "localhost", DatabaseName: "<database-name>",
-                 UserName: "root", Password: "123");
+Manager.Register(Id: "MYSQL", Provider.Type.MySql,
+                 "host,<port>", "<database>", "user", "****");
 
-Manager.Register(Id: "PGSQL", ProviderType: Provider.Type.PostgreSql, 
-                 Host: "localhost,5432", DatabaseName: "<database-name>",
-                 UserName: "sa", Password: "123");
+Manager.Register(Id: "PGSQL", Provider.Type.PostgreSql,
+                 "host,<port>", "<database>", "user", "****");
 
-Manager.Register(Id: "ORACL", ProviderType: Provider.Type.Oracle, 
-                 Host: "localhost", DatabaseName: "<service-name>",
-                 UserName: "sys", Password: "123");
+Manager.Register(Id: "ORACL", Provider.Type.Oracle,
+                 "host,<port>", "<database>", "user", "****");
 
 ```
 
