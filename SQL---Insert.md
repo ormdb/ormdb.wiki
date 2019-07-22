@@ -58,33 +58,33 @@ Following section demonstrates **multiple table insertion**.
 ```C#
 var sql = SQL.X.Query();
 
+
 // Deleting old records...
 sql.Delete(h);
 sql.Delete(l);
 
+
 // Inserting new records...
-var header_inserter = sql.Insert(h);
-var line_inserter = sql.Insert(l);
+var _header = sql.Insert(h);
+var _line = sql.Insert(l);
 
 for (n = 1; n <= 100; n++) {
    var year = 2017;
    var id= 1000;
    var note= "Note -" + n.toString();
 
-    // Appending a new row to HEADER.
-    var head = header_inserter.AddRow();
-        head(h.Year) = year;
-        head(h.Id) = id;
-        head(h.Note) = note;
-        head(h.DocDate) = now().ToString("yyyyMMdd");
+    var header_row = _header.AddRow();
+        header_row(h.Year) = year;
+        header_row(h.Id) = id;
+        header_row(h.Note) = note;
+        header_row(h.DocDate) = now().ToString("yyyyMMdd");
 
-    for (m = 1; (m <= 3); m++) {
-        // new row is being appended to DETAIL.
-        var line = line_inserter.AddRow();
-            line(l.FiscalYear) = year;
-            line(l.CompanyId) = id;
-            line(l.LineId) = m;
-            line(l.Note) = note;
+    for (m = 1; m <= 2; m++) {
+        var line_row = _line.AddRow();
+            line_row(l.FiscalYear) = year;
+            line_row(l.CompanyId) = id;
+            line_row(l.LineId) = m;
+            line_row(l.Note) = note;
     }
 }
 
