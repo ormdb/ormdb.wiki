@@ -45,6 +45,17 @@ if( _onlyActive ){
 ```
 <br/>
 
+Following section demonstrates using **COUNT** clause.
+```C#
+var sql = SQL.X.Select().From(h)
+    sql.Where = h.Year.In(new[] {2018, 2019}) &
+                h.Id.IsNotNull();
+
+var count = sql.ExecuteCount(cn);
+```
+<br/>
+
+
 Following section demonstrates using **JOIN** clause.
 ```C#
 var sql = SQL.X.Select().From(h).LeftJoin(l, l.Year==h.Year & l.Id == h.Id )
