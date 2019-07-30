@@ -7,8 +7,8 @@
 namespace SQL {
     public class X {
 
-        public static Insert Insert(Table.Base Table,
-                                    bool SetInitials = false){}
+        public static Insert<T> Insert<T>(bool SetInitials = false) 
+                                    where T : Table.Base
 ```
 <br/>
 
@@ -37,14 +37,14 @@ Columns which are specified **`SetInitials = true`**, accepts values shown below
 Following section demonstrates **single table insertion**. DocDate is accepted as 0(zero).
 
 ```C#
-var sql = SQL.X.Insert(h, SetInitials:true);
+var sql = SQL.X.Insert<TableHeader>(SetInitials:true);
 
 for (n = 1; (n <= 100); n++) {
     var row = sql.AddRow();
-        row(h.Year) = 2017;
-        row(h.Id) = 1000;
-        row(h.Note) = "Note -" + n.toString();
-        //row(h.DocDate) = now().ToString("yyyyMMdd");
+        row.Year = 2017;
+        row.Id = 1000;
+        row.Note = "Note -" + n.toString();
+        //row.DocDate = DateTime.Now();
 }
 
 sql.Execute(cn);
@@ -58,33 +58,26 @@ Following section demonstrates **multiple table insertion**.
 ```C#
 var sql = SQL.X.Query();
 
-
-// Deleting old records...
-sql.Delete(h);
-sql.Delete(l);
-
-
-// Inserting new records...
-var _header = sql.Insert(h);
-var _line = sql.Insert(l);
+var _header = sql.Insert<TableHeader>();
+var _line = sql.Insert<TableLines>();
 
 for (n = 1; n <= 100; n++) {
    var year = 2017;
    var id= 1000;
    var note= "Note -" + n.toString();
 
-    var header_row = _header.AddRow();
-        header_row(h.Year) = year;
-        header_row(h.Id) = id;
-        header_row(h.Note) = note;
-        header_row(h.DocDate) = now().ToString("yyyyMMdd");
+    var r1 = _header.AddRow();
+        r1.Year = year;
+        r1.Id = id;
+        r1.Note = note;
+        r1.DocDate = DateTime.Now();
 
     for (m = 1; m <= 2; m++) {
-        var line_row = _line.AddRow();
-            line_row(l.FiscalYear) = year;
-            line_row(l.CompanyId) = id;
-            line_row(l.LineId) = m;
-            line_row(l.Note) = note;
+        var r2 = _line.AddRow();
+            r2.FiscalYear = year;
+            r2.CompanyId = id;
+            r2.LineId = m;
+            r2.Note = note;
     }
 }
 
