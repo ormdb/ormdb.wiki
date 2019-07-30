@@ -7,10 +7,11 @@
 namespace SQL {
     public class X {
 
-        public static Update Update(Table.Base Table){}
+        public static Update<T> Update<T>() 
+                                    where T : Table.Base
 
-        public static Update Update(Table.Base Table, 
-                                    Table.Field Where){}
+        public static Update<T> Update<T>(Table.Field Where) 
+                                    where T : Table.Base
 ```
 
 <br/>
@@ -24,11 +25,10 @@ namespace SQL {
 Following section demonstrates **regular update**.
 
 ```C#
-var sql = SQL.X.Update(h, h.Id == 9999);
+var sql = SQL.X.Update<TableHeader>(h.Id == 9999);
 
     var row = sql.Values;
-        row(h.Note) = "new note";
-        row(h.IsActive) = not h.IsActive;
+        row.Note = "new note";
 
 sql.Execute(cn);
 ```
@@ -40,11 +40,11 @@ Following section demonstrates **multiple update**.
 ```C#
 var sql = SQL.X.Query;
 
-    var row1 = sql.Update(h, h.Id == 9999).Values;
-        row1(h.Note) = "new note";
+    var r1 = sql.Update<TableHeader>(h.Id == 9999).Values;
+        r1.Note = "new note";
 
-    var row2 = sql.Update(l, l.Id == 9999).Values;
-        row2(l.Note) = "new note";
+    var r2 = sql.Update<TableLines>(l.Id == 9999).Values;
+        r2.Note = "new note";
 
 sql.Execute(cn);
 ```
@@ -54,12 +54,12 @@ sql.Execute(cn);
 Following section demonstrates **update with join**.
 
 ```C#
-var sql = SQL.X.Update(h);
+var sql = SQL.X.Update<TableHeader>;
     sql.InnerJoin(l, (l.Year == h.Year) & (l.Id == h.Id) );
-    sql.Where = (l.LineId > 3);
+    sql.Where(l.LineId > 3);
 
     var row = sql.Values;
-        row(h.IsActive) = not h.IsActive
+        row.Note = "new note";
 
 sql.Execute(cn);
 ```
